@@ -186,6 +186,10 @@ const _services = {
   'at-spi2-registryd',
 };
 
+/// Programs that record the screen. A plugin starts them in the group of Denial,
+/// but nothing else needs them.
+const _recorders = {'gpu-screen-recorder', 'wf-recorder', 'wl-screenrec'};
+
 /// How careful to be with a process of this [name] in this [group]. When in
 /// doubt it belongs to the session. [ownGroup] is where Denial itself runs.
 Care careOf(String name, String group, {required String ownGroup}) {
@@ -205,6 +209,7 @@ Care careOf(String name, String group, {required String ownGroup}) {
       group.contains('/session.slice/')) {
     return Care.service;
   }
+  if (_recorders.contains(name)) return Care.none;
   // Apps have a group of their own. What shares the one of Denial was started
   // with the session, and we cannot tell what it is for.
   if (group.isEmpty || group == ownGroup) return Care.session;

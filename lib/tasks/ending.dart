@@ -141,8 +141,11 @@ class Answer {
 
 /// Sends a request, watches what it was sent to and says how it goes.
 class Ending extends ChangeNotifier {
-  Ending(this.source, {required this.onDone});
-  final ProcessSource Function() source;
+  Ending(this.start, {required this.onDone});
+
+  /// Starts what sends and looks. Each request has one of its own, so that
+  /// neither a reading nor another request that hangs can hold it up.
+  final ProcessSource Function() start;
 
   /// Something has closed, so the list is old.
   final VoidCallback onDone;
@@ -150,9 +153,15 @@ class Ending extends ChangeNotifier {
   static const _look = Duration(milliseconds: 500);
   static const patience = Duration(seconds: 5), thanks = Duration(seconds: 4);
 
+  /// How long to wait for an answer of the isolate, and how many times.
+  static const limit = Duration(seconds: 3), tries = 3;
+
   Answer? _answer;
   Answer? get answer => _answer;
   Timer? _timer;
+
+  /// What the timer looks with.
+  ProcessSource? _looking;
   var _turn = 0;
   var _gone = false;
 
@@ -167,28 +176,52 @@ class Ending extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _rest() {
+    _timer?.cancel();
+    unawaited(_looking?.close());
+    _looking = null;
+  }
+
   void close() {
     _turn++;
-    _timer?.cancel();
+    _rest();
     _going = const {};
     _say(null);
   }
 
   Future<void> send(EndRequest request) async {
     if (request.forbidden) return;
-    _timer?.cancel();
+    _rest();
     final turn = ++_turn, processes = request.processes;
     bool old() => _gone || turn != _turn;
     if (request.ends) {
       _going = {for (final proc in processes) proc.key};
       _say(Answer(Said.closing, 'Closing ${request.what}…'));
     }
+    final source = start();
     final List<SignalResult> results;
     try {
-      results = await source().send([
-        for (final proc in processes) proc.key,
-      ], request.signal);
+      results = await source
+          .send([for (final proc in processes) proc.key], request.signal)
+          .timeout(limit);
+    } on TimeoutException {
+      unawaited(source.close());
+      if (old()) return;
+      if (request.ends) {
+        _stuck(request, _going, '${request.what} has not closed yet');
+        _watch(request, turn, patience);
+      } else {
+        _say(
+          Answer(
+            Said.denied,
+            'No answer about ${request.what}',
+            'The signal may not have been sent.',
+          ),
+        );
+      }
+      return;
     } on Object {
+      unawaited(source.close());
       if (old()) return;
       _going = const {};
       _say(
@@ -200,6 +233,7 @@ class Ending extends ChangeNotifier {
       );
       return;
     }
+    unawaited(source.close());
     if (old()) return;
     final denied = [
       for (final (i, result) in results.indexed)
@@ -242,59 +276,75 @@ class Ending extends ChangeNotifier {
     _watch(request, turn, Duration.zero);
   }
 
-  void _watch(EndRequest request, int turn, Duration waited) {
+  /// Says that [left] did not end, and offers Force quit for them.
+  void _stuck(EndRequest request, Set<ProcessKey> left, String title) {
+    final many = request.targets.length > 1;
+    _say(
+      Answer(
+        Said.stuck,
+        title,
+        many
+            ? 'They may be busy or waiting for you.'
+            : 'It may be busy or waiting for you.',
+        EndRequest([
+          for (final target in request.targets)
+            if ([
+                  for (final proc in target.processes)
+                    if (left.contains(proc.key)) proc,
+                ]
+                case final rest when rest.isNotEmpty)
+              EndTarget(target.name, rest, icon: target.icon, app: target.app),
+        ], Signal.force),
+      ),
+    );
+  }
+
+  void _watch(EndRequest request, int turn, Duration waited, [int hung = 0]) {
     _timer = Timer(_look, () async {
+      final source = _looking ??= start();
+      var now = waited + _look, silent = hung;
       List<ProcessKey> left;
       try {
-        left = await source().alive(_going.toList());
-      } on Object {
-        // Asked again below.
+        left = await source.alive(_going.toList()).timeout(limit);
+        silent = 0;
+      } on Object catch (error) {
+        // Asked again below, from a new isolate when this one hangs.
         left = _going.toList();
+        if (error is TimeoutException) {
+          now += limit;
+          silent++;
+          if (identical(source, _looking)) {
+            _looking = null;
+            unawaited(source.close());
+          }
+        }
       }
       if (_gone || turn != _turn) return;
       if (left.isEmpty) {
+        _rest();
         _going = const {};
         _say(Answer(Said.closed, '${request.what} closed'));
         _timer = Timer(thanks, close);
         onDone();
         return;
       }
-      final now = waited + _look;
       if (now >= patience && _answer?.said != Said.stuck) {
-        final keys = left.toSet();
         final many = request.targets.length > 1;
-        _say(
-          Answer(
-            Said.stuck,
-            '${request.what} ${many ? 'are' : 'is'} still open',
-            many
-                ? 'They may be busy or waiting for you.'
-                : 'It may be busy or waiting for you.',
-            EndRequest([
-              for (final target in request.targets)
-                if ([
-                      for (final proc in target.processes)
-                        if (keys.contains(proc.key)) proc,
-                    ]
-                    case final rest when rest.isNotEmpty)
-                  EndTarget(
-                    target.name,
-                    rest,
-                    icon: target.icon,
-                    app: target.app,
-                  ),
-            ], Signal.force),
-          ),
+        _stuck(
+          request,
+          left.toSet(),
+          '${request.what} ${many ? 'are' : 'is'} still open',
         );
       }
-      _watch(request, turn, now);
+      // An isolate that hangs may never go away, so there are only a few.
+      if (silent < tries) _watch(request, turn, now, silent);
     });
   }
 
   @override
   void dispose() {
     _gone = true;
-    _timer?.cancel();
+    _rest();
     super.dispose();
   }
 }

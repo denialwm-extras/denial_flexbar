@@ -744,12 +744,11 @@ class _Banner extends StatelessWidget {
                 DangerButton('Force quit', onTap: onForce),
                 const SizedBox(width: 4),
               ],
-              if (answer.said != Said.closing)
-                PopupIconButton(
-                  Icons.close_rounded,
-                  'Close the message',
-                  onTap: onClose,
-                ),
+              PopupIconButton(
+                Icons.close_rounded,
+                'Close the message',
+                onTap: onClose,
+              ),
             ],
           ),
         ),

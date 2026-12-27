@@ -91,6 +91,10 @@ The item "Task Manager" opens a window with an overview of the computer, the
 apps, the processes and a history. It reads `/proc`, `/sys` and `statvfs`, in an
 isolate of its own, and only while it is open. It ends, pauses and signals
 processes of the same user only, and asks first for the ones the desktop needs.
+When a process does not close, it offers "Force quit": after about 5 seconds, or
+after 3 seconds when the request itself gets no answer. A reading that takes more
+than 10 seconds is given up, and after three in a row the next try is yours, with
+"Try again".
 The item is off at the start; the menu of the bar and a middle click on "Usage"
 open the window too. No network use or GPU use is shown for what the system does
 not tell it for.

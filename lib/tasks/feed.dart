@@ -33,6 +33,12 @@ class TaskFeed extends ChangeNotifier {
   /// The use of a processor needs two readings, so the second comes soon.
   static const _soon = Duration(milliseconds: 600);
 
+  /// How long a reading may take, and how many may hang one after the other.
+  /// An isolate that hangs in the kernel or in a driver may never go away, so
+  /// after that only the person starts another one.
+  static const limit = Duration(seconds: 10), tries = 3;
+  int _hung = 0;
+
   ProcessSource? _source;
   ProcessSource get source => _source ??= start();
   Timer? _timer;
@@ -103,12 +109,16 @@ class TaskFeed extends ChangeNotifier {
     _again = false;
     final wanted = _wanted;
     try {
-      final reading = await source.read(wanted, overview: _overview, gpu: _gpu);
+      final reading = await source
+          .read(wanted, overview: _overview, gpu: _gpu)
+          .timeout(limit);
       if (_gone) return;
+      _hung = 0;
       _take(reading, wanted);
-    } on Object {
+    } on Object catch (error) {
       if (_gone) return;
       broken = true;
+      _hung = error is TimeoutException ? _hung + 1 : 0;
       // The next try starts from the beginning.
       final old = _source;
       _source = null;
@@ -117,7 +127,7 @@ class TaskFeed extends ChangeNotifier {
       _reading = false;
     }
     notifyListeners();
-    if (_paused) return;
+    if (_paused || _hung >= tries) return;
     _timer = Timer(
       _again
           ? Duration.zero

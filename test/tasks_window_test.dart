@@ -393,6 +393,125 @@ void main() {
       expect(find.text('Player closed'), findsOneWidget);
     });
 
+    /// Ends the player, with no question before it.
+    Future<Desk> endPlayer(
+      WidgetTester tester,
+      void Function(Processes) how,
+    ) async {
+      final desk = await _open(tester, options: {askOption.id: false});
+      how(desk.processes);
+      await tester.tap(_row('Player'));
+      await tester.pump();
+      await _keys(tester, LogicalKeyboardKey.delete);
+      await tester.pump();
+      expect(desk.processes.sent, [(510, Signal.end)]);
+      expect(_text('Closing Player…'), findsOneWidget);
+      return desk;
+    }
+
+    Future<void> wait(WidgetTester tester, int seconds) async {
+      for (var i = 0; i < seconds * 2; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+    }
+
+    testWidgets('a request without an answer never holds the window', (
+      tester,
+    ) async {
+      final desk = await endPlayer(tester, (p) => p.sendHangs = true);
+      // The message can go at any time, and another process can be ended.
+      await tester.tap(_press('Close the message'));
+      await settle(tester);
+      expect(_text('Closing Player…'), findsNothing);
+      desk.processes.sendHangs = false;
+      await tester.tap(_row('Editor'));
+      await tester.pump();
+      await _keys(tester, LogicalKeyboardKey.delete);
+      await wait(tester, 1);
+      expect(_text('Editor closed'), findsOneWidget);
+      await tester.tap(_press('Close'));
+      await settle(tester);
+      expect(_window, findsNothing);
+      await wait(tester, 6);
+      expect(tester.takeException(), null);
+    });
+
+    testWidgets('a request without an answer can be forced', (tester) async {
+      final desk = await endPlayer(tester, (p) => p.sendHangs = true);
+      await wait(tester, 6);
+      expect(_text('Player has not closed yet'), findsOneWidget);
+      desk.processes.sendHangs = false;
+      await tester.tap(_text('Force quit'));
+      await wait(tester, 1);
+      expect(desk.processes.sent.last, (510, Signal.force));
+      expect(_text('Player closed'), findsOneWidget);
+    });
+
+    testWidgets('Escape closes the window while a process does not', (
+      tester,
+    ) async {
+      final desk = await endPlayer(tester, (p) => p.aliveHangs = true);
+      await _keys(tester, LogicalKeyboardKey.escape);
+      await settle(tester);
+      expect(_window, findsNothing);
+      await wait(tester, 6);
+      expect(desk.processes.closed, desk.processes.opened);
+    });
+
+    testWidgets('a look that hangs is not tried for ever', (tester) async {
+      final desk = await endPlayer(tester, (p) => p.aliveHangs = true);
+      await wait(tester, 60);
+      expect(_text('Player is still open'), findsOneWidget);
+      expect(_text('Force quit'), findsOneWidget);
+      final opened = desk.processes.opened;
+      expect(opened, lessThan(6));
+      await wait(tester, 60);
+      expect(desk.processes.opened, opened);
+    });
+
+    testWidgets('a reading that hangs does not hold up an ending', (
+      tester,
+    ) async {
+      final desk = await _open(tester, options: {askOption.id: false});
+      desk.processes.readHangs = true;
+      await wait(tester, 3);
+      final opened = desk.processes.opened;
+      await tester.tap(_row('Player'));
+      await tester.pump();
+      await _keys(tester, LogicalKeyboardKey.delete);
+      await tester.pump();
+      expect(
+        desk.processes.opened,
+        opened + 1,
+        reason: 'not behind the reading, in the same isolate',
+      );
+      await wait(tester, 1);
+      expect(_text('Player closed'), findsOneWidget);
+      // The list says so, and comes back.
+      await wait(tester, 10);
+      expect(_text('Could not read the processes'), findsOneWidget);
+      desk.processes.readHangs = false;
+      await wait(tester, 12);
+      expect(_row('Editor'), findsOneWidget);
+      expect(_row('Player'), findsNothing);
+    });
+
+    testWidgets('a reading that always hangs is not tried for ever', (
+      tester,
+    ) async {
+      final desk = await _open(tester);
+      desk.processes.readHangs = true;
+      await wait(tester, 60);
+      final reads = desk.processes.reads;
+      await wait(tester, 60);
+      expect(desk.processes.reads, reads);
+      desk.processes.readHangs = false;
+      await tester.tap(_text('Try again'));
+      await wait(tester, 3);
+      expect(_row('Editor'), findsOneWidget);
+      expect(desk.processes.reads, greaterThan(reads + 1));
+    });
+
     testWidgets('the desktop always asks, with Cancel ready', (tester) async {
       final desk = await _open(
         tester,

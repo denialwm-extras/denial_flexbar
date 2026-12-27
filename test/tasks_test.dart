@@ -294,6 +294,7 @@ void main() {
         ('xdg-desktop-portal-gtk', app, Care.service),
         ('dbus-broker', app, Care.service),
         ('browser', app, Care.none),
+        ('gpu-screen-recorder', own, Care.none),
       ]) {
         expect(careOf(name, group, ownGroup: own), care, reason: name);
       }
@@ -370,6 +371,44 @@ void main() {
       expect(force.signal, Signal.force);
       expect(force.processes.single.pid, row.proc.pid);
       await ending.send(force);
+      await until(Said.closed);
+    });
+
+    test('while a recorder runs, and then the recorder', () async {
+      final folder = Directory.systemTemp.createTempSync('flexbar-test');
+      addTearDown(() => folder.deleteSync(recursive: true));
+      // Only the name is the one of a recorder. Nothing is recorded.
+      final fake = '${folder.path}/gpu-screen-recorder';
+      Link(fake).createSync('/usr/bin/sleep');
+      final recorder = await start('echo ready; exec $fake 60');
+      final other = await start('echo ready; exec sleep 60');
+      await ending.send(EndRequest.of([other], Signal.end)!);
+      await until(Said.closed);
+      expect(source.reader.isAlive(other.proc.key), false);
+      expect(source.reader.isAlive(recorder.proc.key), true);
+
+      final row = TaskRow.of(
+        (await source.read(Wanted.own)).processes!
+            .firstWhere((p) => p.pid == recorder.proc.pid),
+      );
+      expect(row.name, 'gpu-screen-recorder');
+      final request = EndRequest.of([row], Signal.end)!;
+      expect(request.title, 'End gpu-screen-recorder?');
+      await ending.send(request);
+      await until(Said.closed);
+      expect(source.reader.isAlive(recorder.proc.key), false);
+    });
+
+    test('one that holds the request back, as children of Denial do', () async {
+      final row = await start(
+        'echo ready; exec env --block-signal=INT,TERM sleep 60',
+      );
+      // It becomes another program a moment after it is ready.
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await ending.send(EndRequest.of([row], Signal.end)!);
+      await until(Said.stuck);
+      expect(source.reader.isAlive(row.proc.key), true);
+      await ending.send(ending.answer!.request!);
       await until(Said.closed);
     });
 

@@ -205,7 +205,7 @@ class TaskWindowState extends ConsumerState<TaskWindow> {
       apps: () => _apps!,
       cards: () => cards,
     )..addListener(_tick);
-    ending = Ending(() => feed.source, onDone: feed.again);
+    ending = Ending(ref.read(processSourceProvider), onDone: feed.again);
     taskManager.addListener(_follow);
     HardwareKeyboard.instance.addHandler(_escape);
     WidgetsBinding.instance.addPostFrameCallback((_) {

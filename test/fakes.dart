@@ -849,6 +849,9 @@ class Processes implements ProcessSource {
   Wanted? wanted;
   bool overview = false, broken = false, ignores = false, tellsGpu = false;
   SignalResult result = SignalResult.sent;
+
+  /// What never answers, as when the kernel or a driver holds the isolate up.
+  bool readHangs = false, sendHangs = false, aliveHangs = false;
   final sent = <(int, Signal)>[];
   final ended = <int>{};
   SystemUse system = SystemUse(
@@ -921,6 +924,7 @@ class Processes implements ProcessSource {
     reads++;
     this.wanted = wanted;
     this.overview = overview;
+    if (readHangs) return Completer<Reading>().future;
     return Reading(
       system: system,
       tellsGpu: tellsGpu,
@@ -939,19 +943,23 @@ class Processes implements ProcessSource {
   Future<List<SignalResult>> send(List<ProcessKey> to, Signal signal) async {
     for (final key in to) {
       sent.add((key.pid, signal));
+      if (sendHangs) continue;
       if (result == SignalResult.sent &&
           (signal == Signal.force || signal == Signal.end && !ignores)) {
         ended.add(key.pid);
       }
     }
+    if (sendHangs) return Completer<List<SignalResult>>().future;
     return [for (final _ in to) result];
   }
 
   @override
-  Future<List<ProcessKey>> alive(List<ProcessKey> those) async => [
-    for (final key in those)
-      if (!ended.contains(key.pid)) key,
-  ];
+  Future<List<ProcessKey>> alive(List<ProcessKey> those) async => aliveHangs
+      ? await Completer<List<ProcessKey>>().future
+      : [
+          for (final key in those)
+            if (!ended.contains(key.pid)) key,
+        ];
 
   @override
   Future<void> close() async => closed++;
