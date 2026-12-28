@@ -5,12 +5,15 @@ One to four bars for the Denial shell, on any side of the monitor.
 ## Screenshots
 
 <p align="center">
+  <img src="docs/screenshots/bar.png" width="100%" alt="A floating bar across the top of the screen">
   <img src="docs/screenshots/bar-workspaces.png" width="36%" alt="The workspaces item on a floating bar">
   <img src="docs/screenshots/bar-media-clock.png" width="32%" alt="The Media Clock item with the time and the date">
-  <img src="docs/screenshots/settings.png" width="70%" alt="The Flex Bar page: style, background, opacity, shapes and roundness">
+  <img src="docs/screenshots/bar-tray-power.png" width="22%" alt="The tray and power items">
+  <img src="docs/screenshots/settings.png" width="49%" alt="The Flex Bar page: style, background, opacity, shapes and roundness">
+  <img src="docs/screenshots/settings-more.png" width="49%" alt="More of the Flex Bar page: bar shape, see-through popups, separators and content size">
 </p>
 
-Real captures. The page is shown in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
+Real captures. The settings page is shown in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
 
 ## Install
 
