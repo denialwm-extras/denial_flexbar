@@ -13,7 +13,7 @@ One to four bars for the Denial shell, on any side of the monitor.
   <img src="docs/screenshots/settings-more.png" width="49%" alt="More of the Flex Bar page: bar shape, see-through popups, separators and content size">
 </p>
 
-Real captures. The settings page is shown in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
+Real captures. The settings page is shown in [Denial Desktop Settings](https://github.com/licorice-plugins/licorice_desktop_settings).
 
 ## Install
 
@@ -22,7 +22,7 @@ turn it off first. With Denial running:
 
 ```sh
 denial-plugins remove denial_top_bar
-denial-plugins add https://github.com/denialwm-extras/denial_flexbar.git && denial-plugins apply
+denial-plugins add https://github.com/licorice-plugins/licorice_flexbar.git && denial-plugins apply
 ```
 
 Optional programs: `parec` lets the ropes follow the sound; `checkupdates`
