@@ -32,5 +32,3 @@ denial_plugin:
 
 flutter:
   uses-material-design: true
-  assets:
-    - assets/branding/denial-mark-dark.svg

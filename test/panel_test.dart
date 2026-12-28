@@ -468,13 +468,13 @@ void main() {
           for (var i = 1; i < parts.length; i++) {
             expect(parts[i].top, greaterThan(parts[i - 1].bottom));
           }
-          // The label is as wide as the others, with the marks in the middle.
+          // The label is as wide as the others, with the name in the middle.
           expect(parts.last.size, const Size(412, 76));
-          final marks = find.descendant(
+          final name = find.descendant(
             of: find.byType(ExtrasBlock),
-            matching: find.byType(Row),
+            matching: find.byType(Text),
           );
-          expect(tester.getCenter(marks).dx, closeTo(card.center.dx, .5));
+          expect(tester.getCenter(name).dx, closeTo(card.center.dx, .5));
         }
         expect(tester.takeException(), isNull);
         barPopup.close();
@@ -591,7 +591,7 @@ void main() {
           .set(const AsyncValue.loading());
       await settle(tester);
       expect(size(), const Size(340, 76));
-      expect(find.text('denial extras'), findsOneWidget);
+      expect(find.text('Licorice Plugins'), findsOneWidget);
     });
 
     testWidgets('fits a small monitor and every side', (tester) async {
@@ -817,14 +817,5 @@ void main() {
       await _open(tester);
       expect(find.text('Coffee first'), findsOneWidget);
     });
-  });
-
-  test('the mark of Denial is read, and a strange file is not', () {
-    final file = File('assets/branding/denial-mark-dark.svg');
-    final mark = MarkPicture.tryParse(file.readAsStringSync());
-    expect(mark, isNotNull);
-    expect(mark!.shapes, isNotEmpty);
-    expect(MarkPicture.tryParse('<svg></svg>'), isNull);
-    expect(MarkPicture.tryParse('not a picture'), isNull);
   });
 }

@@ -45,11 +45,3 @@ when to ask before a process is ended. No code, text or image of them is here.
 revision E3.5.3, GPL-3.0-only. `lib/state/denial_profile.dart` and
 `lib/state/photo_picker.dart` began as copies from the same plugin and were
 changed.
-
-## Denial
-
-`assets/branding/denial-mark-dark.svg` is an unchanged file from
-https://github.com/denialwm/denial, `assets/branding`. It is a mark of the Denial
-project and is used as `TRADEMARKS.md` of that project says: neither redrawn nor
-recolored, and only to name what this plugin is for. The license of this plugin
-does not cover the mark.

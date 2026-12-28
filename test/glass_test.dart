@@ -7,7 +7,6 @@ import 'package:denial_flexbar/colors.dart';
 import 'package:denial_flexbar/denial_flexbar.dart' show FlexBarSettings;
 import 'package:denial_flexbar/layout_model.dart';
 import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/pictures.dart';
 import 'package:denial_flexbar/popups/branding.dart';
 import 'package:denial_flexbar/popups/panel_card.dart';
 import 'package:denial_flexbar/popups/popup_layer.dart';
@@ -129,18 +128,10 @@ void _expect(
   }
   expect(shape.popup.fused, joined, reason: why);
   expect(ground.top, joined ? _bar : _bar + popupGap, reason: why);
-  // The label never lets more than a fifth through, and its marks nothing.
+  // The label never lets more than a fifth through, and its name nothing.
   expect(_label(tester).a, closeTo(opacity < .8 ? .8 : opacity, .005));
-  final words = tester.widget<Text>(find.text('denial extras'));
+  final words = tester.widget<Text>(find.text('Licorice Plugins'));
   expect(words.style!.color!.a, 1);
-  for (final mark in tester.widgetList<ShapePicture>(
-    find.descendant(
-      of: find.byType(ExtrasBlock),
-      matching: find.byType(ShapePicture),
-    ),
-  )) {
-    expect(mark.shapes.map((s) => s.color.a), everyElement(1));
-  }
   expect(tester.takeException(), isNull);
 }
 

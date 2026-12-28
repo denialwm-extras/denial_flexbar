@@ -1,107 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
-/// The label at the end of the Media panel, with the two official marks of
-/// Denial, neither redrawn nor recolored.
+/// The label at the end of the Media panel: the name of the collection.
 library;
 
 import 'dart:math';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fused_shape.dart';
 import '../neighbors.dart';
-import '../pictures.dart';
 import '../smooth.dart';
 import '../state/bars.dart';
 import 'parts.dart';
-
-/// The filled shapes of a simple picture.
-@immutable
-class MarkPicture {
-  const MarkPicture(this.box, this.shapes);
-
-  /// Null for a file that this small reader does not know.
-  static MarkPicture? tryParse(String svg) {
-    try {
-      final box = RegExp('viewBox="([^"]+)"')
-          .firstMatch(svg)![1]!
-          .trim()
-          .split(RegExp(r'[\s,]+'))
-          .map(double.parse);
-      final [left, top, width, height] = box.toList();
-      final shapes = [
-        for (final path in RegExp('<path[^>]*>').allMatches(svg))
-          (
-            path: _path(RegExp(r'\sd="([^"]+)"').firstMatch(path[0]!)![1]!),
-            color: Color(
-              0xff000000 |
-                  int.parse(
-                    RegExp('fill="#([0-9a-fA-F]{6})"')
-                        .firstMatch(path[0]!)![1]!,
-                    radix: 16,
-                  ),
-            ),
-            line: 0.0,
-          ),
-      ];
-      if (shapes.isEmpty || width <= 0 || height <= 0) return null;
-      return MarkPicture(Rect.fromLTWH(left, top, width, height), shapes);
-    } on Object {
-      return null;
-    }
-  }
-
-  static Path _path(String data) {
-    final words = RegExp(r'[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)')
-        .allMatches(data)
-        .map((m) => m[0]!)
-        .toList();
-    final path = Path();
-    var at = 0;
-    double next() => double.parse(words[at++]);
-    var command = '';
-    while (at < words.length) {
-      // A command may leave its letter out when it comes again.
-      if (RegExp('[A-Za-z]').hasMatch(words[at])) command = words[at++];
-      switch (command) {
-        case 'M':
-          path.moveTo(next(), next());
-          command = 'L';
-        case 'L':
-          path.lineTo(next(), next());
-        case 'C':
-          path.cubicTo(next(), next(), next(), next(), next(), next());
-        case 'Z' || 'z':
-          path.close();
-          command = '';
-        default:
-          throw const FormatException();
-      }
-    }
-    return path;
-  }
-
-  final Rect box;
-  final List<MarkShape> shapes;
-}
-
-const _mark = 'packages/denial_flexbar/assets/branding/denial-mark-dark.svg',
-    _word = 'packages/denial_flutter_sdk/assets/branding/denial-dark.svg';
-
-/// Either is null when its file is not there.
-final brandingProvider =
-    FutureProvider<({MarkPicture? mark, MarkPicture? word})>((ref) async {
-      Future<MarkPicture?> read(String name) async {
-        try {
-          return MarkPicture.tryParse(await rootBundle.loadString(name));
-        } on Object {
-          return null;
-        }
-      }
-
-      return (mark: await read(_mark), word: await read(_word));
-    });
 
 class ExtrasBlock extends ConsumerWidget {
   const ExtrasBlock({super.key});
@@ -112,7 +22,7 @@ class ExtrasBlock extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final look = PopupLook.of(context);
-    // The marks are for a dark ground, so a light theme shows its text color.
+    // The label is dark in a light theme too, which shows its text color.
     final surface = look.colors.surface.withValues(alpha: 1);
     final dark = surface.computeLuminance() < 0.2;
     final back = Color.lerp(
@@ -121,20 +31,13 @@ class ExtrasBlock extends ConsumerWidget {
       dark ? 0.55 : 0.35,
     )!;
     final ink = dark ? look.colors.text : surface;
-    // Only the ground lets the wallpaper through, never the marks.
+    // Only the ground lets the wallpaper through, never the name.
     final solid = max(
       least,
       ref.watch(barSettingsProvider.select((s) => popupOpacity(s, look.theme))),
     );
-    final pictures = ref.watch(brandingProvider).value;
-    final mark = pictures?.mark, word = pictures?.word;
-    Widget picture(MarkPicture picture, double width) => ShapePicture(
-      size: Size(width, width * picture.box.height / picture.box.width),
-      box: picture.box,
-      shapes: picture.shapes,
-    );
     return Semantics(
-      label: 'Denial extras',
+      label: 'Licorice Plugins',
       container: true,
       child: ExcludeSemantics(
         child: RepaintBoundary(
@@ -152,31 +55,14 @@ class ExtrasBlock extends ConsumerWidget {
               child: Center(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Row(
-                    children: [
-                      if (mark != null) picture(mark, 38),
-                      if (mark != null && word != null)
-                        const SizedBox(width: 10),
-                      if (word != null) picture(word, 94),
-                      if (mark != null || word != null) ...[
-                        const SizedBox(width: 12),
-                        SizedBox(
-                          width: 1,
-                          height: 26,
-                          child: ColoredBox(color: ink.withValues(alpha: 0.28)),
-                        ),
-                        const SizedBox(width: 12),
-                      ],
-                      Text(
-                        'denial extras',
-                        style: look.body.copyWith(
-                          fontSize: 14,
-                          letterSpacing: 1.2,
-                          height: 1.2,
-                          color: Color.lerp(ink, back, 0.3),
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    'Licorice Plugins',
+                    style: look.body.copyWith(
+                      fontSize: 14,
+                      letterSpacing: 1.2,
+                      height: 1.2,
+                      color: Color.lerp(ink, back, 0.3),
+                    ),
                   ),
                 ),
               ),

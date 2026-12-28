@@ -187,7 +187,7 @@ class PanelPage extends ConsumerWidget {
             ],
           ],
         ),
-      block(extrasBlockOption, 'denial extras', () => const []),
+      block(extrasBlockOption, 'Licorice Plugins', () => const []),
       if (clock != null)
         PopupPanel(
           padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
