@@ -12,6 +12,7 @@ import 'dart:typed_data';
 import 'package:denial_flexbar/denial_flexbar.dart';
 import 'package:denial_flexbar/layout_model.dart';
 import 'package:denial_flexbar/options.dart';
+import 'package:denial_flexbar/popups/branding.dart';
 import 'package:denial_flexbar/state/bars.dart';
 import 'package:denial_flexbar/state/bars_room.dart';
 import 'package:denial_flexbar/state/meminfo.dart';
@@ -1057,6 +1058,9 @@ class Desk {
   /// What hears the speakers.
   Future<Process> Function()? sound;
   bool savesPower = false;
+
+  /// The logo in the panel. Without it, the panel shows the name.
+  MarkPicture? logo;
   DenialProfile profile = (name: 'Invented Name', photo: '');
 
   PlayModes modes = (shuffle: false, repeat: PlayRepeat.none);
@@ -1074,6 +1078,7 @@ class Desk {
       photoPickerProvider.overrideWithValue(photos),
       denialProfileProvider.overrideWith((_) => Stream.value(profile)),
       playModesProvider.overrideWith2((player) => Modes(player, modes)),
+      brandingProvider.overrideWith((_) async => logo),
       shellSettingsProvider.overrideWith(() => settings),
       networkConnectivityProvider.overrideWith(Network.new),
       bluetoothProvider.overrideWith(Bluetooth.new),

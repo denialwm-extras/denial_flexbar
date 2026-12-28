@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:denial_flexbar/layout_model.dart';
 import 'package:denial_flexbar/panel_model.dart';
+import 'package:denial_flexbar/pictures.dart';
 import 'package:denial_flexbar/popups/branding.dart';
 import 'package:denial_flexbar/popups/calendar.dart';
 import 'package:denial_flexbar/popups/cover_view.dart';
@@ -20,6 +21,7 @@ import 'package:denial_flutter_sdk/plugin_settings.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:denial_sdk/system.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -817,5 +819,62 @@ void main() {
       await _open(tester);
       expect(find.text('Coffee first'), findsOneWidget);
     });
+  });
+
+  final logo = MarkPicture.tryParse(
+    File('assets/branding/licorice-lockup-dark.svg').readAsStringSync(),
+  );
+
+  test('the logo is read, and a strange file is not', () {
+    expect(logo!.shapes, hasLength(2));
+    expect(MarkPicture.tryParse('<svg></svg>'), isNull);
+    expect(MarkPicture.tryParse('not a picture'), isNull);
+  });
+
+  testWidgets('the panel ends with the logo', (tester) async {
+    final desk = _desk()..logo = logo;
+    await desk.show(tester);
+    await _open(tester);
+    final block = find.byType(ExtrasBlock);
+    final picture = find.descendant(
+      of: block,
+      matching: find.byType(ShapePicture),
+    );
+    expect(tester.getSize(block), const Size(340, 76));
+    expect(tester.getSize(picture).height, 30);
+    expect(tester.getSize(picture).width, closeTo(219, .5));
+    expect(
+      (tester.getCenter(picture) - tester.getCenter(block)).distance,
+      lessThan(.5),
+    );
+    expect(find.text('Licorice Plugins'), findsNothing);
+    expect(find.bySemanticsLabel('Licorice Plugins'), findsOneWidget);
+    expect(
+      tester.widget<ShapePicture>(picture).shapes.map((s) => s.color.a),
+      everyElement(1),
+    );
+
+    // The picture is made beside the frames. Both of its colors must be there.
+    late Set<int> colors;
+    await tester.runAsync(() async {
+      for (var i = 0; i < 100; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        await tester.pump();
+        final screen =
+            desk.repaint.currentContext!.findRenderObject()!
+                as RenderRepaintBoundary;
+        final image = await screen.toImage();
+        final bytes = (await image.toByteData())!;
+        final area = tester.getRect(picture);
+        colors = {
+          for (var y = area.top.ceil(); y < area.bottom.floor(); y++)
+            for (var x = area.left.ceil(); x < area.right.floor(); x++)
+              bytes.getUint32(4 * (y * image.width + x)) >> 8,
+        };
+        image.dispose();
+        if (colors.length > 2) return;
+      }
+    });
+    expect(colors, containsAll([0xff6b7f, 0xffe9d2]));
   });
 }

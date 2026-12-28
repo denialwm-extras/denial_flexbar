@@ -45,3 +45,9 @@ when to ask before a process is ended. No code, text or image of them is here.
 revision E3.5.3, GPL-3.0-only. `lib/state/denial_profile.dart` and
 `lib/state/photo_picker.dart` began as copies from the same plugin and were
 changed.
+
+## Licorice Plugins logo
+
+`assets/branding/licorice-lockup-dark.svg`. The Licorice Plugins logo is an
+original drawing made for this collection. It uses no font and no third-party
+art.
