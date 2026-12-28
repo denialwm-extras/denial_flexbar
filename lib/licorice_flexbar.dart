@@ -20,6 +20,7 @@ import 'space.dart';
 import 'state/bar_setup.dart';
 import 'state/bars.dart';
 import 'state/bars_room.dart';
+import 'state/old_names.dart';
 import 'state/popup.dart';
 import 'tasks/window.dart';
 
@@ -116,7 +117,7 @@ abstract class FlexBarBase implements ShellSurface {
 
 /// The first one has the names from when there was only one.
 String _idOf(String part, int number) =>
-    'denial_flexbar.$part${number == 0 ? '' : '_${number + 1}'}';
+    'licorice_flexbar.$part${number == 0 ? '' : '_${number + 1}'}';
 
 @Provides(ShellSurface)
 class FlexBarSurface extends FlexBarBase {
@@ -144,7 +145,7 @@ class FlexBarSurface4 extends FlexBarBase {
 class FlexBarPopupSurface implements ShellSurface {
   const FlexBarPopupSurface();
   @override
-  String get id => 'denial_flexbar.popup';
+  String get id => 'licorice_flexbar.popup';
   @override
   ShellSurfaceLayer get layer => ShellSurfaceLayer.aboveWindows;
   @override
@@ -196,18 +197,21 @@ class _KeepRoom extends StatefulWidget {
 
 class _KeepRoomState extends State<_KeepRoom> {
   ProviderSubscription<void>? _room, _taskbar;
+  OldNames? _oldNames;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Not with a WidgetRef: that one rests while the surface is hidden.
     final container = ProviderScope.containerOf(context);
+    _oldNames ??= OldNames(container);
     _room ??= container.listen(barsRoomProvider, (_, _) {});
     _taskbar ??= container.listen(taskbarFromSettingsProvider, (_, _) {});
   }
 
   @override
   void dispose() {
+    _oldNames?.close();
     _room?.close();
     _taskbar?.close();
     super.dispose();
@@ -278,9 +282,9 @@ class FlexBarWorkGap4 implements ShellWorkArea {
 class OpenBarSettings implements ShellAction {
   const OpenBarSettings();
   @override
-  String get id => 'denial_flexbar.settings';
+  String get id => 'licorice_flexbar.settings';
   @override
-  String get provider => 'Flex Bar';
+  String get provider => 'Flex Bar for Denial';
   @override
   String label(BuildContext context) => 'Open bar settings';
   @override
@@ -302,9 +306,9 @@ class OpenBarSettings implements ShellAction {
 class OpenTaskbarSettings implements ShellAction {
   const OpenTaskbarSettings();
   @override
-  String get id => 'denial_flexbar.taskbar_settings';
+  String get id => 'licorice_flexbar.taskbar_settings';
   @override
-  String get provider => 'Flex Bar';
+  String get provider => 'Flex Bar for Denial';
   @override
   String label(BuildContext context) => 'Open Taskbar settings';
   @override
@@ -325,9 +329,9 @@ class OpenTaskbarSettings implements ShellAction {
 class FlexBarSettings implements ShellSettingsPage {
   const FlexBarSettings();
   @override
-  String get id => 'denial_flexbar.page';
+  String get id => 'licorice_flexbar.page';
   @override
-  String title(BuildContext context) => 'Flex Bar';
+  String title(BuildContext context) => 'Flex Bar for Denial';
   @override
   List<SettingsRow> rows(BuildContext context) => [
     SettingsRow(

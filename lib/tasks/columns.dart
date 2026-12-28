@@ -148,5 +148,7 @@ class TaskColumns {
   }
 }
 
-const appColumnsOption = TextOption('denial_flexbar.tasks_app_columns');
-const processColumnsOption = TextOption('denial_flexbar.tasks_process_columns');
+const appColumnsOption = TextOption('licorice_flexbar.tasks_app_columns');
+const processColumnsOption = TextOption(
+  'licorice_flexbar.tasks_process_columns',
+);

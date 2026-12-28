@@ -2,16 +2,16 @@
 /// What the mouse, the wheel, a touchpad and the keyboard do on the bar.
 library;
 
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/look.dart';
-import 'package:denial_flexbar/modules/button.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/customize.dart';
-import 'package:denial_flexbar/popups/player_card.dart';
-import 'package:denial_flexbar/popups/session_card.dart';
-import 'package:denial_flexbar/popups/usage_card.dart';
-import 'package:denial_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/look.dart';
+import 'package:licorice_flexbar/modules/button.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/customize.dart';
+import 'package:licorice_flexbar/popups/player_card.dart';
+import 'package:licorice_flexbar/popups/session_card.dart';
+import 'package:licorice_flexbar/popups/usage_card.dart';
+import 'package:licorice_flexbar/state/popup.dart';
 import 'package:denial_flutter_sdk/services.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';

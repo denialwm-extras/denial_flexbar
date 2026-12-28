@@ -16,6 +16,7 @@ import '../layout_model.dart';
 import '../options.dart';
 import 'bars.dart';
 import 'history.dart';
+import 'old_names.dart';
 
 /// The sides of a monitor, in the order in which they are named.
 const barSides = [
@@ -375,6 +376,7 @@ final taskbarFromSettingsProvider = Provider<void>((ref) {
   ref.listen(shellSettingsProvider, (before, now) {
     if (before == null ||
         barHistory.writes ||
+        OldNames.copying ||
         // What the shell reads when it starts is not a change of somebody.
         ref.read(shellSettingsSyncStatusProvider).phase !=
             ShellSettingsSyncPhase.ready ||

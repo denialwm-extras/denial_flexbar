@@ -79,19 +79,19 @@ enum BarInk {
 }
 
 /// The layout as JSON. Empty is the default layout.
-const layoutOption = TextOption('denial_flexbar.layout');
+const layoutOption = TextOption('licorice_flexbar.layout');
 
 /// The last layout text that this version could not read, or that an older
 /// one wrote. It is kept before the layout is written over.
-const layoutBackup = TextOption('denial_flexbar.layout_backup');
+const layoutBackup = TextOption('licorice_flexbar.layout_backup');
 
-const styleOption = ChoiceOption('denial_flexbar.style', initial: 'attached');
+const styleOption = ChoiceOption('licorice_flexbar.style', initial: 'attached');
 const backgroundOption = ChoiceOption(
-  'denial_flexbar.background',
+  'licorice_flexbar.background',
   initial: 'system',
 );
 const opacityOption = SliderOption(
-  'denial_flexbar.background_opacity',
+  'licorice_flexbar.background_opacity',
   initial: 100,
   min: 0,
   max: 100,
@@ -99,23 +99,23 @@ const opacityOption = SliderOption(
   unit: '%',
 );
 const groupsOption = SwitchOption(
-  'denial_flexbar.group_backgrounds',
+  'licorice_flexbar.group_backgrounds',
   initial: true,
 );
-const separatorsOption = SwitchOption('denial_flexbar.separators');
+const separatorsOption = SwitchOption('licorice_flexbar.separators');
 const seeThroughOption = SwitchOption(
-  'denial_flexbar.see_through_popups',
+  'licorice_flexbar.see_through_popups',
   initial: true,
 );
-const inkOption = ChoiceOption('denial_flexbar.ink', initial: 'auto');
+const inkOption = ChoiceOption('licorice_flexbar.ink', initial: 'auto');
 const itemShapeOption = ChoiceOption(
-  'denial_flexbar.item_shape',
+  'licorice_flexbar.item_shape',
   initial: 'system',
 );
 
 /// Half of the largest item is a full pill.
 const itemRadiusOption = SliderOption(
-  'denial_flexbar.item_radius',
+  'licorice_flexbar.item_radius',
   initial: 10,
   min: 0,
   max: 28,
@@ -123,11 +123,11 @@ const itemRadiusOption = SliderOption(
   unit: ' px',
 );
 const barShapeOption = ChoiceOption(
-  'denial_flexbar.bar_shape',
+  'licorice_flexbar.bar_shape',
   initial: 'system',
 );
 const barRadiusOption = SliderOption(
-  'denial_flexbar.bar_radius',
+  'licorice_flexbar.bar_radius',
   initial: 14,
   min: 0,
   max: 56,
@@ -139,7 +139,7 @@ const barRadiusOption = SliderOption(
 /// size of the content.
 const softItem = 6.0, softBar = 10.0;
 const contentSizeOption = SliderOption(
-  'denial_flexbar.content_size',
+  'licorice_flexbar.content_size',
   initial: 100,
   min: 80,
   max: 130,
@@ -164,24 +164,24 @@ const lookOptions = <PluginOption<Object>>[
 ];
 
 /// The apps that somebody pinned, as a JSON list. All bars share them.
-const pinnedAppsOption = TextOption('denial_flexbar.pinned_apps');
+const pinnedAppsOption = TextOption('licorice_flexbar.pinned_apps');
 
 /// With the choice that is the same for all bars.
 const barOptions = <PluginOption<Object>>[...lookOptions, seeThroughOption];
 
 /// The background before Content only, to have it back.
 const lastBackgroundOption = ChoiceOption(
-  'denial_flexbar.last_background',
+  'licorice_flexbar.last_background',
   initial: 'system',
 );
 
 /// What the bar was before Restore defaults, for an undo after a restart.
-const beforeDefaultsOption = TextOption('denial_flexbar.before_defaults');
+const beforeDefaultsOption = TextOption('licorice_flexbar.before_defaults');
 
 /// Denial has one thickness. A bar at the side needs more of it than one at
 /// the top, so each direction keeps its own.
 const wideOption = SliderOption(
-  'denial_flexbar.thickness_horizontal',
+  'licorice_flexbar.thickness_horizontal',
   initial: 40,
   min: 24,
   max: 112,
@@ -189,7 +189,7 @@ const wideOption = SliderOption(
   unit: ' px',
 );
 const tallOption = SliderOption(
-  'denial_flexbar.thickness_vertical',
+  'licorice_flexbar.thickness_vertical',
   initial: 48,
   min: 24,
   max: 112,

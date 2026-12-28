@@ -2,7 +2,7 @@
 /// The text of an upright bar that is narrower than its words. SPEC 4.7.
 library;
 
-import 'package:denial_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/layout_model.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:denial_sdk/system.dart';

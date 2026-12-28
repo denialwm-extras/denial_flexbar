@@ -90,7 +90,7 @@ final brandingProvider = FutureProvider<MarkPicture?>((ref) async {
   try {
     return MarkPicture.tryParse(
       await rootBundle.loadString(
-        'packages/denial_flexbar/assets/branding/licorice-lockup-dark.svg',
+        'packages/licorice_flexbar/assets/branding/licorice-lockup-dark.svg',
       ),
     );
   } on Object {

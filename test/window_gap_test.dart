@@ -2,9 +2,9 @@
 /// The gap between the bar and the windows.
 library;
 
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/state/bars_room.dart';
-import 'package:denial_flexbar/state/window_gap.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/state/bars_room.dart';
+import 'package:licorice_flexbar/state/window_gap.dart';
 import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/state.dart';

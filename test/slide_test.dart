@@ -2,10 +2,10 @@
 /// A bar that comes and goes. SPEC 21.7.
 library;
 
-import 'package:denial_flexbar/bar.dart';
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/state/bars.dart';
-import 'package:denial_flexbar/state/bars_room.dart';
+import 'package:licorice_flexbar/bar.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/state/bars.dart';
+import 'package:licorice_flexbar/state/bars_room.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,7 +15,7 @@ import 'hands.dart';
 
 Map<String, Object> bar(int number, PanelEdge side) => {
   barKey(number, barStateOption.id): 'on',
-  if (number > 0) barKey(number, 'denial_flexbar.side'): side.name,
+  if (number > 0) barKey(number, 'licorice_flexbar.side'): side.name,
 };
 
 void main() {
@@ -23,7 +23,7 @@ void main() {
 
   Finder of(int number) => find.descendant(
     of: find.byKey(
-      ValueKey('denial_flexbar.bar${number == 0 ? '' : '_${number + 1}'}'),
+      ValueKey('licorice_flexbar.bar${number == 0 ? '' : '_${number + 1}'}'),
     ),
     matching: find.byType(FlexBar),
   );

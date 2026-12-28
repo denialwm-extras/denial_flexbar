@@ -2,7 +2,7 @@
 // A popup that sits on the screen edge keeps the same curves on its other end.
 import 'dart:ui' as ui;
 
-import 'package:denial_flexbar/fused_shape.dart';
+import 'package:licorice_flexbar/fused_shape.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 

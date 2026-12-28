@@ -3,15 +3,15 @@
 /// bars cost that nobody uses. SPEC 21.4 and 21.8.
 library;
 
-import 'package:denial_flexbar/bar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/modules/apps.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/menu_cards.dart';
-import 'package:denial_flexbar/popups/options_card.dart';
-import 'package:denial_flexbar/popups/parts.dart';
-import 'package:denial_flexbar/state/bars.dart';
-import 'package:denial_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/bar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/modules/apps.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/menu_cards.dart';
+import 'package:licorice_flexbar/popups/options_card.dart';
+import 'package:licorice_flexbar/popups/parts.dart';
+import 'package:licorice_flexbar/state/bars.dart';
+import 'package:licorice_flexbar/state/popup.dart';
 import 'package:denial_flutter_sdk/services.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
@@ -27,7 +27,7 @@ Map<String, Object> bar(
   Map<String, Object> options = const {},
 ]) => {
   barKey(number, barStateOption.id): BarState.on.name,
-  if (number > 0) barKey(number, 'denial_flexbar.side'): side.name,
+  if (number > 0) barKey(number, 'licorice_flexbar.side'): side.name,
   for (final MapEntry(:key, :value) in options.entries)
     barKey(number, key): value,
 };

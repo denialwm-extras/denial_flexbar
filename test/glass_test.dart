@@ -3,20 +3,20 @@
 /// with one blur behind each. The switch makes all of them solid. SPEC 27.
 library;
 
-import 'package:denial_flexbar/colors.dart';
-import 'package:denial_flexbar/denial_flexbar.dart' show FlexBarSettings;
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/branding.dart';
-import 'package:denial_flexbar/popups/panel_card.dart';
-import 'package:denial_flexbar/popups/popup_layer.dart';
-import 'package:denial_flexbar/smooth.dart';
-import 'package:denial_flexbar/state/bars.dart';
-import 'package:denial_flexbar/state/history.dart';
-import 'package:denial_flexbar/state/popup.dart';
-import 'package:denial_flexbar/tasks/manager.dart';
-import 'package:denial_flexbar/tasks/table.dart';
-import 'package:denial_flexbar/tasks/window.dart';
+import 'package:licorice_flexbar/colors.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart' show FlexBarSettings;
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/branding.dart';
+import 'package:licorice_flexbar/popups/panel_card.dart';
+import 'package:licorice_flexbar/popups/popup_layer.dart';
+import 'package:licorice_flexbar/smooth.dart';
+import 'package:licorice_flexbar/state/bars.dart';
+import 'package:licorice_flexbar/state/history.dart';
+import 'package:licorice_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/tasks/manager.dart';
+import 'package:licorice_flexbar/tasks/table.dart';
+import 'package:licorice_flexbar/tasks/window.dart';
 import 'package:denial_flutter_sdk/panels.dart';
 import 'package:denial_flutter_sdk/plugin_settings.dart';
 import 'package:denial_flutter_sdk/theme.dart';
@@ -295,7 +295,7 @@ void main() {
   };
   Map<String, Object> second(BarState state, double percent) => {
     barKey(1, barStateOption.id): state.name,
-    barKey(1, 'denial_flexbar.side'): PanelEdge.bottom.name,
+    barKey(1, 'licorice_flexbar.side'): PanelEdge.bottom.name,
     for (final MapEntry(:key, :value) in clear(percent).entries)
       barKey(1, key): value,
   };

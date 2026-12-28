@@ -12,7 +12,11 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 /// Opens the sidebar, or closes it when it is open.
-const sidebarAction = 'denial_sidebar.toggle';
+const sidebarAction = 'licorice_nook_bar.toggle';
+
+/// The names that actions had before Licorice Plugins, for who has not
+/// updated the other plugin yet.
+const _oldNames = {sidebarAction: 'denial_sidebar.toggle'};
 
 Element? _found;
 
@@ -37,8 +41,11 @@ ShellActionsBinding? _binding() {
 }
 
 ShellAction? shellAction(String id) {
-  for (final action in _binding()?.actions ?? const <ShellAction>[]) {
-    if (action.id == id) return action;
+  final actions = _binding()?.actions ?? const <ShellAction>[];
+  for (final name in [id, ?_oldNames[id]]) {
+    for (final action in actions) {
+      if (action.id == name) return action;
+    }
   }
   return null;
 }
@@ -60,7 +67,7 @@ void runShellAction(
         FlutterErrorDetails(
           exception: error,
           stack: stack,
-          library: 'Denial Flex Bar',
+          library: 'Flex Bar for Denial',
           context: ErrorDescription('invoking ${action.id}'),
         ),
       );

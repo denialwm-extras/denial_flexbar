@@ -67,16 +67,16 @@ class TaskManager extends ChangeNotifier {
 final taskManager = TaskManager();
 
 const pageOption = ChoiceOption(
-  'denial_flexbar.tasks_page',
+  'licorice_flexbar.tasks_page',
   initial: 'overview',
 );
 
 /// The names beside the icons of the pages.
 const pageNamesOption = SwitchOption(
-  'denial_flexbar.tasks_wide',
+  'licorice_flexbar.tasks_wide',
   initial: true,
 );
-const askOption = SwitchOption('denial_flexbar.tasks_ask', initial: true);
-const treeOption = SwitchOption('denial_flexbar.tasks_tree');
-const eachCoreOption = SwitchOption('denial_flexbar.tasks_each_core');
-const cardOption = TextOption('denial_flexbar.tasks_gpu');
+const askOption = SwitchOption('licorice_flexbar.tasks_ask', initial: true);
+const treeOption = SwitchOption('licorice_flexbar.tasks_tree');
+const eachCoreOption = SwitchOption('licorice_flexbar.tasks_each_core');
+const cardOption = TextOption('licorice_flexbar.tasks_gpu');

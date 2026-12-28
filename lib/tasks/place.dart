@@ -65,7 +65,7 @@ Rect resizeWindow(Rect from, Pull pull, Offset by, Rect room) {
 }
 
 /// The place on each monitor, by the name of the monitor.
-const placeOption = TextOption('denial_flexbar.tasks_place');
+const placeOption = TextOption('licorice_flexbar.tasks_place');
 
 Map<String, Rect> readPlaces(String saved) {
   if (saved.isEmpty) return const {};

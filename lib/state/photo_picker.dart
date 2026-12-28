@@ -51,7 +51,7 @@ class PortalPhotoPicker implements PhotoPicker {
       final bus = client;
       // Connects first: what is listened to before that fails unseen.
       await bus.ping().timeout(const Duration(seconds: 5));
-      final token = 'denial_flexbar_${pid}_${_count++}';
+      final token = 'licorice_flexbar_${pid}_${_count++}';
       final sender = bus.uniqueName.substring(1).replaceAll('.', '_');
       final paths = {'/org/freedesktop/portal/desktop/request/$sender/$token'};
       final early = <DBusSignal>[];

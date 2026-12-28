@@ -2,16 +2,16 @@
 /// The window of the Task Manager and the ways to it, with invented processes.
 library;
 
-import 'package:denial_flexbar/popups/parts.dart';
-import 'package:denial_flexbar/state/popup.dart';
-import 'package:denial_flexbar/tasks/columns.dart';
-import 'package:denial_flexbar/tasks/manager.dart';
-import 'package:denial_flexbar/tasks/model.dart';
-import 'package:denial_flexbar/tasks/place.dart';
-import 'package:denial_flexbar/tasks/rows.dart';
-import 'package:denial_flexbar/tasks/table.dart';
-import 'package:denial_flexbar/tasks/window.dart';
-import 'package:denial_flexbar/tasks/worker.dart';
+import 'package:licorice_flexbar/popups/parts.dart';
+import 'package:licorice_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/tasks/columns.dart';
+import 'package:licorice_flexbar/tasks/manager.dart';
+import 'package:licorice_flexbar/tasks/model.dart';
+import 'package:licorice_flexbar/tasks/place.dart';
+import 'package:licorice_flexbar/tasks/rows.dart';
+import 'package:licorice_flexbar/tasks/table.dart';
+import 'package:licorice_flexbar/tasks/window.dart';
+import 'package:licorice_flexbar/tasks/worker.dart';
 import 'package:denial_flutter_sdk/input.dart';
 import 'package:denial_flutter_sdk/services.dart';
 import 'package:denial_flutter_sdk/models.dart';

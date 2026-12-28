@@ -3,7 +3,7 @@
 /// two fingers on a touchpad are a pan with a start and an end.
 library;
 
-import 'package:denial_flexbar/denial_flexbar.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
 import 'package:denial_flutter_sdk/actions.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';

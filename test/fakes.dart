@@ -9,25 +9,25 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/branding.dart';
-import 'package:denial_flexbar/state/bars.dart';
-import 'package:denial_flexbar/state/bars_room.dart';
-import 'package:denial_flexbar/state/meminfo.dart';
-import 'package:denial_flexbar/state/denial_profile.dart';
-import 'package:denial_flexbar/state/history.dart';
-import 'package:denial_flexbar/state/photo_picker.dart';
-import 'package:denial_flexbar/state/play_modes.dart';
-import 'package:denial_flexbar/state/popup.dart';
-import 'package:denial_flexbar/state/sound_levels.dart';
-import 'package:denial_flexbar/tasks/manager.dart';
-import 'package:denial_flexbar/tasks/model.dart';
-import 'package:denial_flexbar/tasks/worker.dart';
-import 'package:denial_flexbar/state/system_files.dart';
-import 'package:denial_flexbar/state/updates.dart';
-import 'package:denial_flexbar/state/wallpaper_ink.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/branding.dart';
+import 'package:licorice_flexbar/state/bars.dart';
+import 'package:licorice_flexbar/state/bars_room.dart';
+import 'package:licorice_flexbar/state/meminfo.dart';
+import 'package:licorice_flexbar/state/denial_profile.dart';
+import 'package:licorice_flexbar/state/history.dart';
+import 'package:licorice_flexbar/state/photo_picker.dart';
+import 'package:licorice_flexbar/state/play_modes.dart';
+import 'package:licorice_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/state/sound_levels.dart';
+import 'package:licorice_flexbar/tasks/manager.dart';
+import 'package:licorice_flexbar/tasks/model.dart';
+import 'package:licorice_flexbar/tasks/worker.dart';
+import 'package:licorice_flexbar/state/system_files.dart';
+import 'package:licorice_flexbar/state/updates.dart';
+import 'package:licorice_flexbar/state/wallpaper_ink.dart';
 import 'package:denial_flutter_sdk/actions.dart';
 import 'package:denial_flutter_sdk/environment.dart';
 import 'package:denial_flutter_sdk/localization.dart';
@@ -714,6 +714,18 @@ class Core implements DenialBridge {
     int generation,
     List<Map<String, Object>> actions,
   ) {}
+
+  @override
+  Stream<DenialShortcutConfiguration> get shortcutConfigurations =>
+      const Stream.empty();
+  @override
+  Future<DenialShortcutConfiguration> readShortcutConfiguration() async =>
+      DenialShortcutConfiguration(
+        revision: 1,
+        shortcuts: const [],
+        supportedActions: const [],
+        supportedInputs: const [],
+      );
 
   DenialWindowPlaceResult _answer(DenialWindow window, Rect frame) {
     if (tiled.contains(window.windowId)) {

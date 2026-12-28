@@ -5,13 +5,13 @@ library;
 
 import 'dart:ui' as ui;
 
-import 'package:denial_flexbar/colors.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/look.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/menu_cards.dart';
-import 'package:denial_flexbar/state/meminfo.dart';
-import 'package:denial_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/colors.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/look.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/menu_cards.dart';
+import 'package:licorice_flexbar/state/meminfo.dart';
+import 'package:licorice_flexbar/state/popup.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';

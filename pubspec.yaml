@@ -1,4 +1,4 @@
-name: denial_flexbar
+name: licorice_flexbar
 description: A bar for the Denial shell with modules that can move, on any of the four sides.
 version: 0.0.0
 publish_to: none
@@ -23,7 +23,7 @@ dev_dependencies:
 
 denial_plugin:
   schema: 1
-  name: Flex Bar
+  name: Flex Bar for Denial
   provides:
     - contract: package:denial_flutter_sdk/surfaces.dart#ShellSurface
     - contract: package:denial_flutter_sdk/surfaces.dart#ShellWorkArea

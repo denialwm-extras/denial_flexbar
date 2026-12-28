@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // A long title passes by without a frame at every refresh of the monitor.
-import 'package:denial_flexbar/modules/media.dart';
+import 'package:licorice_flexbar/modules/media.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';

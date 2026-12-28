@@ -25,7 +25,7 @@ const barCount = 4;
 /// Whether a bar is there. One that is off keeps its side and its items.
 enum BarState { none, off, on }
 
-const _prefix = 'denial_flexbar.';
+const _prefix = 'licorice_flexbar.';
 
 /// Empty is on for the first bar, and no bar for the others.
 const barStateOption = ChoiceOption('${_prefix}bar', initial: '');

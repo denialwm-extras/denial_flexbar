@@ -4,16 +4,16 @@ library;
 
 import 'dart:ui' show Tristate;
 
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/customize.dart';
-import 'package:denial_flexbar/popups/customize_bars.dart';
-import 'package:denial_flexbar/popups/parts.dart';
-import 'package:denial_flexbar/state/bar_setup.dart';
-import 'package:denial_flexbar/state/bars.dart';
-import 'package:denial_flexbar/state/popup.dart';
-import 'package:denial_flexbar/taskbar_mark.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/customize.dart';
+import 'package:licorice_flexbar/popups/customize_bars.dart';
+import 'package:licorice_flexbar/popups/parts.dart';
+import 'package:licorice_flexbar/state/bar_setup.dart';
+import 'package:licorice_flexbar/state/bars.dart';
+import 'package:licorice_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/taskbar_mark.dart';
 import 'package:denial_flutter_sdk/settings.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:flutter/services.dart';
@@ -33,8 +33,8 @@ Map<String, Object> bar(
 }) => {
   barKey(number, barStateOption.id): state.name,
   if (number > 0) ...{
-    barKey(number, 'denial_flexbar.side'): side.name,
-    barKey(number, 'denial_flexbar.monitors'): monitors,
+    barKey(number, 'licorice_flexbar.side'): side.name,
+    barKey(number, 'licorice_flexbar.monitors'): monitors,
   },
   for (final MapEntry(:key, :value) in options.entries)
     barKey(number, key): value,

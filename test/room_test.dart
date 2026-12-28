@@ -5,10 +5,10 @@ library;
 
 import 'dart:async';
 
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/state/bars.dart';
-import 'package:denial_flexbar/state/bars_room.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/state/bars.dart';
+import 'package:licorice_flexbar/state/bars_room.dart';
 import 'package:denial_flutter_sdk/models.dart';
 import 'package:denial_flutter_sdk/platform.dart';
 import 'package:denial_flutter_sdk/settings.dart';
@@ -220,9 +220,9 @@ Map<String, Object> bar(
   String monitors = '',
   BarState state = BarState.on,
 }) => {
-  barKey(number, 'denial_flexbar.bar'): state.name,
-  barKey(number, 'denial_flexbar.side'): side.name,
-  barKey(number, 'denial_flexbar.monitors'): monitors,
+  barKey(number, 'licorice_flexbar.bar'): state.name,
+  barKey(number, 'licorice_flexbar.side'): side.name,
+  barKey(number, 'licorice_flexbar.monitors'): monitors,
   barKey(number, thicknessOption(horizontal: side.isHorizontal).id): thickness,
 };
 
@@ -396,15 +396,15 @@ void main() {
     );
     // The first one off: another one takes its place in Denial.
     await check({
-      barKey(0, 'denial_flexbar.bar'): BarState.off.name,
+      barKey(0, 'licorice_flexbar.bar'): BarState.off.name,
     }, 'bottom 48 @1, bottom 58 @1, left 70 @1, right 50 @1');
     await check({
-      barKey(1, 'denial_flexbar.bar'): BarState.none.name,
-      barKey(2, 'denial_flexbar.bar'): BarState.off.name,
+      barKey(1, 'licorice_flexbar.bar'): BarState.none.name,
+      barKey(2, 'licorice_flexbar.bar'): BarState.off.name,
     }, 'right 40 @1, right 50 @1');
-    await check({barKey(3, 'denial_flexbar.bar'): BarState.none.name}, '');
+    await check({barKey(3, 'licorice_flexbar.bar'): BarState.none.name}, '');
     await check({
-      barKey(0, 'denial_flexbar.bar'): BarState.on.name,
+      barKey(0, 'licorice_flexbar.bar'): BarState.on.name,
     }, 'top 40 @1, top 50 @1');
   });
 
@@ -455,7 +455,7 @@ void main() {
       ],
       monitors: [1, 2],
     );
-    await rig.set({barKey(1, 'denial_flexbar.bar'): BarState.none.name});
+    await rig.set({barKey(1, 'licorice_flexbar.bar'): BarState.none.name});
     expect(rig.now, 'top 40 @1, top 50 @1, bottom 50 @1, bottom 50 @2');
   });
 
@@ -500,7 +500,7 @@ void main() {
           reason: 'bar first $barFirst, late $late',
         );
         expect(rig.wire.calls.length, 1, reason: 'one word is enough');
-        await rig.set({barKey(1, 'denial_flexbar.bar'): BarState.off.name});
+        await rig.set({barKey(1, 'licorice_flexbar.bar'): BarState.off.name});
         expect(rig.now, 'top 40 @1, top 50 @1, right 90 @1');
         await tester.pumpWidget(const SizedBox());
       }

@@ -1,6 +1,8 @@
-# Denial Flex Bar
+# Flex Bar for Denial
 
-One to four bars for the Denial shell, on any side of the monitor.
+One to four bars for the [Denial](https://github.com/denialwm/denial) shell, on
+any side of the monitor, from
+[Licorice Plugins](https://github.com/licorice-plugins).
 
 ## Screenshots
 
@@ -13,7 +15,7 @@ One to four bars for the Denial shell, on any side of the monitor.
   <img src="docs/screenshots/settings-more.png" width="49%" alt="More of the Flex Bar page: bar shape, see-through popups, separators and content size">
 </p>
 
-Real captures. The settings page is shown in [Denial Desktop Settings](https://github.com/licorice-plugins/licorice_desktop_settings).
+Real captures. The settings page is shown in [Desktop Settings for Denial](https://github.com/licorice-plugins/licorice_desktop_settings).
 
 ## Install
 
@@ -25,7 +27,18 @@ denial-plugins remove denial_top_bar
 denial-plugins add https://github.com/licorice-plugins/licorice_flexbar.git && denial-plugins apply
 ```
 
-Optional programs: `parec` lets the ropes follow the sound; `checkupdates`
+### If you had it as `denial_flexbar`
+
+The package was renamed, so Denial sees a new plugin. Swap the two in one go;
+your settings and shortcuts are kept:
+
+```sh
+denial-plugins remove denial_flexbar && denial-plugins add https://github.com/licorice-plugins/licorice_flexbar.git && denial-plugins apply
+```
+
+### Optional programs
+
+`parec` lets the ropes follow the sound; `checkupdates`
 (from `pacman-contrib`) and `paru` or `yay` are used by the update checks.
 
 ## Use
@@ -44,7 +57,7 @@ goes back to the plugins that ran before the last change. To take Flex Bar out
 later and get the standard top bar again:
 
 ```sh
-denial-plugins remove denial_flexbar
+denial-plugins remove licorice_flexbar
 denial-plugins add denial_top_bar
 denial-plugins apply
 ```
@@ -84,8 +97,9 @@ A right click on a Taskbar, on a free part or on "Apps", opens "Taskbar settings
 The item "Media Clock" shows the time, and the date if you want it, and opens a
 panel with the profile, the player, the calendar and the updates of the system.
 The calendar shows this week, and its arrow opens the month in the place of the
-player. Each block can be turned off. A right click on the player picks another one. The profile can have a phrase of up to 80
-characters, written in the panel itself.
+player. Each block can be turned off. A right click on the player picks another
+one. The profile can have a phrase of up to 80 characters, written in the panel
+itself.
 
 All colors of the panel come from the theme and the accent of the system, and
 follow them while it is open. The cover is only a picture. Around it, three ropes
@@ -142,4 +156,12 @@ The tests need the Material fonts of Flutter:
 
     FLEXBAR_FONT_ROOT=<flutter>/bin/cache/artifacts/material_fonts flutter test -j 2
 
-License: GPL-3.0-only. See `PROVENANCE.md` for what came from other projects.
+## Trademarks
+
+Licorice Plugins is not affiliated with the Denial project. Denial™ and the
+Denial logo are trademarks of Doctor Logix. See the
+[trademark policy](https://github.com/denialwm/denial/blob/main/TRADEMARKS.md).
+
+## License
+
+GPL-3.0-only. See `PROVENANCE.md` for what came from other projects.

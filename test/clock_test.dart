@@ -2,8 +2,8 @@
 /// What a click on the clock opens.
 library;
 
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/state/popup.dart';
 import 'package:denial_flutter_sdk/actions.dart';
 import 'package:denial_flutter_sdk/input.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
@@ -31,7 +31,7 @@ class Sidebar extends ChangeNotifier implements ShellAction {
   }
 
   @override
-  String get id => 'denial_sidebar.toggle';
+  String get id => 'licorice_nook_bar.toggle';
   @override
   String get provider => 'Sidebar';
   @override

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/options.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/options.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:denial_sdk/system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,7 +21,7 @@ void main() {
     await desk.show(tester);
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('denial_flexbar.bar')),
+        of: find.byKey(const ValueKey('licorice_flexbar.bar')),
         matching: find.byType(RotatedBox),
       ),
       findsNothing,

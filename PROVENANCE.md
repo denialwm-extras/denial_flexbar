@@ -1,6 +1,6 @@
 # Provenance
 
-`denial_flexbar` is GPL-3.0-only. This page lists what came from other projects.
+`licorice_flexbar` is GPL-3.0-only. This page lists what came from other projects.
 
 ## minflair
 
@@ -39,10 +39,10 @@ are here.
 were read for their behavior only: which pages, columns and signals there are and
 when to ask before a process is ended. No code, text or image of them is here.
 
-## denial_sidebar
+## licorice_nook_bar
 
-`lib/smooth.dart` is an unchanged copy from the `denial_sidebar` plugin,
-revision E3.5.3, GPL-3.0-only. `lib/state/denial_profile.dart` and
+`lib/smooth.dart` is an unchanged copy from the `licorice_nook_bar` plugin
+(`denial_sidebar` at that time), revision E3.5.3, GPL-3.0-only. `lib/state/denial_profile.dart` and
 `lib/state/photo_picker.dart` began as copies from the same plugin and were
 changed.
 

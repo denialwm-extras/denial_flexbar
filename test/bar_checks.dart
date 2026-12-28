@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/fit.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/fit.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/state/popup.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';

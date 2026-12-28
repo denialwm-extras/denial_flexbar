@@ -7,46 +7,46 @@ import 'package:denial_flutter_sdk/settings.dart';
 import 'package:flutter/foundation.dart';
 
 const profileBlockOption = SwitchOption(
-  'denial_flexbar.panel_profile',
+  'licorice_flexbar.panel_profile',
   initial: true,
 );
 
 /// Empty is the photo of the Denial profile, [noPhoto] none, else a path.
-const profilePhotoOption = TextOption('denial_flexbar.panel_photo');
+const profilePhotoOption = TextOption('licorice_flexbar.panel_photo');
 const noPhoto = 'none';
 const showPhotoOption = SwitchOption(
-  'denial_flexbar.panel_show_photo',
+  'licorice_flexbar.panel_show_photo',
   initial: true,
 );
 const showNameOption = SwitchOption(
-  'denial_flexbar.panel_show_name',
+  'licorice_flexbar.panel_show_name',
   initial: true,
 );
 const showPhraseOption = SwitchOption(
-  'denial_flexbar.panel_show_phrase',
+  'licorice_flexbar.panel_show_phrase',
   initial: true,
 );
-const phraseOption = TextOption('denial_flexbar.panel_phrase');
+const phraseOption = TextOption('licorice_flexbar.panel_phrase');
 const phraseLimit = 80;
 
 const dateBlockOption = SwitchOption(
-  'denial_flexbar.panel_date_block',
+  'licorice_flexbar.panel_date_block',
   initial: true,
 );
 const showTimeOption = SwitchOption(
-  'denial_flexbar.panel_show_time',
+  'licorice_flexbar.panel_show_time',
   initial: true,
 );
 const showDateOption = SwitchOption(
-  'denial_flexbar.panel_show_date',
+  'licorice_flexbar.panel_show_date',
   initial: true,
 );
 const showCalendarOption = SwitchOption(
-  'denial_flexbar.panel_show_calendar',
+  'licorice_flexbar.panel_show_calendar',
   initial: true,
 );
 const weekStartOption = ChoiceOption(
-  'denial_flexbar.panel_week_start',
+  'licorice_flexbar.panel_week_start',
   initial: 'system',
 );
 const weekStarts = {
@@ -57,25 +57,25 @@ const weekStarts = {
 };
 
 const mediaBlockOption = SwitchOption(
-  'denial_flexbar.panel_media',
+  'licorice_flexbar.panel_media',
   initial: true,
 );
 
 /// Whether the ropes around the cover move. The id is older than the ropes.
 const movingRopesOption = SwitchOption(
-  'denial_flexbar.panel_waves',
+  'licorice_flexbar.panel_waves',
   initial: true,
 );
 
 const updatesBlockOption = SwitchOption(
-  'denial_flexbar.panel_updates',
+  'licorice_flexbar.panel_updates',
   initial: true,
 );
 
 /// Asks the internet. Off until somebody turns it on.
-const checkUpdatesOption = SwitchOption('denial_flexbar.updates_check');
+const checkUpdatesOption = SwitchOption('licorice_flexbar.updates_check');
 const updatesEveryOption = ChoiceOption(
-  'denial_flexbar.updates_every',
+  'licorice_flexbar.updates_every',
   initial: '6h',
 );
 const updatesEvery = {
@@ -85,15 +85,15 @@ const updatesEvery = {
   'never': 'Only when I ask',
 };
 const updatesAurOption = SwitchOption(
-  'denial_flexbar.updates_aur',
+  'licorice_flexbar.updates_aur',
   initial: true,
 );
 
 /// The program name of a terminal, or empty for the one of the system.
-const updatesTerminalOption = TextOption('denial_flexbar.updates_terminal');
+const updatesTerminalOption = TextOption('licorice_flexbar.updates_terminal');
 
 const extrasBlockOption = SwitchOption(
-  'denial_flexbar.panel_extras',
+  'licorice_flexbar.panel_extras',
   initial: true,
 );
 

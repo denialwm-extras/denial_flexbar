@@ -2,17 +2,17 @@
 /// Nothing on the bar has to be there, and there is always a way back.
 library;
 
-import 'package:denial_flexbar/denial_flexbar.dart';
-import 'package:denial_flexbar/layout_model.dart';
-import 'package:denial_flexbar/modules/workspaces.dart';
-import 'package:denial_flexbar/options.dart';
-import 'package:denial_flexbar/popups/apps_cards.dart';
-import 'package:denial_flexbar/popups/customize.dart';
-import 'package:denial_flexbar/popups/options_card.dart';
-import 'package:denial_flexbar/popups/parts.dart';
-import 'package:denial_flexbar/state/history.dart';
-import 'package:denial_flexbar/state/popup.dart';
-import 'package:denial_flexbar/state/updates.dart';
+import 'package:licorice_flexbar/licorice_flexbar.dart';
+import 'package:licorice_flexbar/layout_model.dart';
+import 'package:licorice_flexbar/modules/workspaces.dart';
+import 'package:licorice_flexbar/options.dart';
+import 'package:licorice_flexbar/popups/apps_cards.dart';
+import 'package:licorice_flexbar/popups/customize.dart';
+import 'package:licorice_flexbar/popups/options_card.dart';
+import 'package:licorice_flexbar/popups/parts.dart';
+import 'package:licorice_flexbar/state/history.dart';
+import 'package:licorice_flexbar/state/popup.dart';
+import 'package:licorice_flexbar/state/updates.dart';
 import 'package:denial_flutter_sdk/state.dart';
 import 'package:denial_flutter_sdk/surfaces.dart';
 import 'package:flutter/gestures.dart';
