@@ -328,7 +328,7 @@ void turnBar(WidgetRef ref, int number, bool on) => barHistory.change(ref, () {
 /// Gives the bar in reach a style. See [_furnishTaskbar].
 void setStyle(WidgetRef ref, BarStyle style) {
   if (readStyle(ref.read(barSettingsProvider)) == style) return;
-  styleOption.keep(ref, style.name);
+  styleOption.keepForBar(ref, style.name);
   if (style != BarStyle.taskbar) return;
   _furnishTaskbar(
     ref.read(shellSettingsProvider.notifier),

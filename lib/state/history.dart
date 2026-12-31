@@ -194,7 +194,7 @@ class BarHistory extends ChangeNotifier {
     // What was kept is what the bar is now.
     if (beforeDefaultsOption.read(settingsOfBar(settings, number)) ==
         BarSnapshot.of(settings).encode(number)) {
-      beforeDefaultsOption.keep(ref, '');
+      beforeDefaultsOption.keepForBar(ref, '');
     }
     notifyListeners();
   }
@@ -205,10 +205,10 @@ class BarHistory extends ChangeNotifier {
     final all = ref.read(shellSettingsProvider);
     final before = ref.read(barSettingsProvider);
     final number = ref.read(barNumberProvider);
-    beforeDefaultsOption.keep(ref, BarSnapshot.of(all).encode(number));
+    beforeDefaultsOption.keepForBar(ref, BarSnapshot.of(all).encode(number));
     for (final option in _defaults) {
       if (option.read(before) != option.initial) {
-        option.keep(ref, option.initial);
+        option.keepForBar(ref, option.initial);
       }
     }
     // The other bars use this one too.
@@ -242,7 +242,7 @@ void moveBar(WidgetRef ref, PanelEdge side) {
   if (old == side) return;
   if (number == 0 && old.isHorizontal != side.isHorizontal) {
     thicknessOption(horizontal: old.isHorizontal)
-        .keep(ref, layout.systemBarThickness);
+        .keepForBar(ref, layout.systemBarThickness);
     ref
         .read(shellSettingsProvider.notifier)
         .setSystemBarThickness(
@@ -256,7 +256,7 @@ void moveBar(WidgetRef ref, PanelEdge side) {
 void resizeBar(WidgetRef ref, double thickness) {
   if (ref.read(barNumberProvider) > 0) {
     final side = ref.read(barSettingsProvider).layout.systemBarSide!;
-    return thicknessOption(horizontal: side.isHorizontal).keep(ref, thickness);
+    return thicknessOption(horizontal: side.isHorizontal).keepForBar(ref, thickness);
   }
   ref.read(shellSettingsProvider.notifier).setSystemBarThickness(thickness);
 }

@@ -182,7 +182,7 @@ final barSettingsProvider = Provider<ShellSettings>(
 
 extension SaveForBar<T extends Object> on PluginOption<T> {
   /// Saves the option for the bar that the widget is for.
-  void keep(WidgetRef ref, T value) => ref
+  void keepForBar(WidgetRef ref, T value) => ref
       .read(shellSettingsProvider.notifier)
       .setPluginOption(barKey(ref.read(barNumberProvider), id), value);
 }

@@ -216,9 +216,9 @@ class _ShapesSectionState extends ConsumerState<ShapesSection> {
                   space(bar: corners).bodyRadius / sizes.body,
                   color,
                 ),
-          onShape: (shape) => _save(() => barShapeOption.keep(ref, shape.name)),
+          onShape: (shape) => _save(() => barShapeOption.keepForBar(ref, shape.name)),
           onRadius: (value) => _save(
-            () => barRadiusOption.keep(ref, value),
+            () => barRadiusOption.keepForBar(ref, value),
             key: barRadiusOption.id,
           ),
           note: bare
@@ -247,9 +247,9 @@ class _ShapesSectionState extends ConsumerState<ShapesSection> {
             color,
           ),
           onShape: (shape) =>
-              _save(() => itemShapeOption.keep(ref, shape.name)),
+              _save(() => itemShapeOption.keepForBar(ref, shape.name)),
           onRadius: (value) => _save(
-            () => itemRadiusOption.keep(ref, value),
+            () => itemRadiusOption.keepForBar(ref, value),
             key: itemRadiusOption.id,
           ),
           note: colors.fill(null, group: true) == null
