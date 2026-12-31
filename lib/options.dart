@@ -229,9 +229,9 @@ void showBackground(WidgetRef ref, bool show) => setBackground(
 
 void setBackground(WidgetRef ref, BarBackground background) {
   if (background != BarBackground.none) {
-    lastBackgroundOption.keep(ref, background.name);
+    lastBackgroundOption.keepForBar(ref, background.name);
   }
-  backgroundOption.keep(ref, background.name);
+  backgroundOption.keepForBar(ref, background.name);
 }
 
 /// The layout of a bar. It is read from the text once per change.
@@ -251,7 +251,7 @@ bool layoutIsUnreadable(ShellSettings settings) {
 void saveLayout(WidgetRef ref, BarLayout layout) {
   final saved = layoutWrites(ref.read(barSettingsProvider), layout);
   for (final MapEntry(key: option, :value) in saved.entries) {
-    option.keep(ref, value);
+    option.keepForBar(ref, value);
   }
 }
 

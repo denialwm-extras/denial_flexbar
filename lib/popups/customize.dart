@@ -817,7 +817,7 @@ class _LookSideState extends ConsumerState<_LookSide> {
             step: 5,
             text: (value) => '${value.round()}%',
             onChanged: (value) =>
-                save(() => opacityOption.keep(ref, value), key: 'opacity'),
+                save(() => opacityOption.keepForBar(ref, value), key: 'opacity'),
             onDone: (_) => barHistory.endStep(),
           )
         else
@@ -834,7 +834,7 @@ class _LookSideState extends ConsumerState<_LookSide> {
           PopupSegments(
             values: {for (final ink in BarInk.values) ink: ink.label},
             value: readInk(settings),
-            onChanged: (value) => save(() => inkOption.keep(ref, value.name)),
+            onChanged: (value) => save(() => inkOption.keepForBar(ref, value.name)),
           ),
           const SizedBox(height: 6),
           Text(
@@ -858,7 +858,7 @@ class _LookSideState extends ConsumerState<_LookSide> {
             backed || groupsOption.read(settings),
             backed
                 ? null
-                : (value) => save(() => groupsOption.keep(ref, value)),
+                : (value) => save(() => groupsOption.keepForBar(ref, value)),
             note: backed ? 'Needed for readable text' : null,
           ),
         ],
@@ -894,7 +894,7 @@ class _LookSideState extends ConsumerState<_LookSide> {
         _switch(
           'Separators',
           separatorsOption.read(settings),
-          (value) => save(() => separatorsOption.keep(ref, value)),
+          (value) => save(() => separatorsOption.keepForBar(ref, value)),
         ),
         PopupLevel(
           label: 'Bar size',
@@ -921,7 +921,7 @@ class _LookSideState extends ConsumerState<_LookSide> {
           step: 5,
           text: (value) => '${value.round()}%',
           onChanged: (value) =>
-              save(() => contentSizeOption.keep(ref, value), key: 'content'),
+              save(() => contentSizeOption.keepForBar(ref, value), key: 'content'),
           onDone: (_) => barHistory.endStep(),
         ),
         if (layout.workspacesEnabled)
